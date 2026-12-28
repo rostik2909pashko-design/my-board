@@ -1,0 +1,33 @@
+# macOS and local build output
+.DS_Store
+._*
+*.app/
+*.zip
+*.dSYM/
+.build/
+.cache/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.swp
+
+# Local board data and exported copies
+Boards.json
+Previous.json
+*.image
+*.json
+Images/
+*.png
+!docs/preview.png
+*.jpg
+*.jpeg
+*.heic
+*.webp
+*.gif
+
+# Local credentials
+.env
+.env.*
+*.p12
+*.pem
+*.key

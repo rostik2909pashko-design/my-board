@@ -1,0 +1,12 @@
+#!/bin/zsh
+set -eu
+cache="$(cd "$(dirname "$0")";pwd)/../cache"
+mkdir -p "$cache"
+overlay=()
+maps=/Library/Developer/CommandLineTools/usr/include/swift
+if [[ -f "$maps/bridging.modulemap" && -f "$maps/module.modulemap" ]]; then
+   touch "$cache/empty.modulemap"
+   echo "{\"version\":0,\"roots\":[{\"type\":\"file\",\"name\":\"$maps/module.modulemap\",\"external-contents\":\"$cache/empty.modulemap\"}]}" > "$cache/map.json"
+   overlay=(-vfsoverlay "$cache/map.json" -Xcc -ivfsoverlay -Xcc "$cache/map.json")
+fi
+exec swiftc -module-cache-path "$cache" -target arm64-apple-macosx13.0 "${overlay[@]}" "$@"

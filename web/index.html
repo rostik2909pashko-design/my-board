@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: 'self' blob:; font-src 'self'; connect-src 'none'; base-uri 'none'">
+<title>Моя доска</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="surface" aria-label="Бесконечная доска" tabindex="0"></canvas>
+<div id="rubber" hidden aria-hidden="true"></div>
+<div id="welcome" hidden></div>
+<textarea id="editor" hidden spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Текст на доске"></textarea>
+<header>
+ <div class="group">
+  <div class="panel row" id="identity">
+   <button id="boards" aria-label="Мои доски" data-action="boards"><span class="logo"></span><b id="name"></b><span data-icon="down"></span></button>
+   <div class="vline"></div><button data-action="more" data-tip="Действия с доской" data-icon="more"></button>
+  </div>
+  <div class="panel row" id="history"></div>
+  <button id="saved" data-action="save" data-tip="Сохранено на этом Mac"></button>
+ </div>
+ <div class="panel row" id="options"></div>
+</header>
+<nav class="panel" id="tools" aria-label="Инструменты"></nav>
+<div id="props" class="panel row" hidden></div>
+<footer><div class="panel row" id="zoom"></div><div class="panel row" id="help"></div></footer>
+<div id="popup" class="panel" hidden></div>
+<div id="tip" hidden></div>
+<div id="message" role="status" hidden></div>
+<div id="shade" hidden><section id="dialog" class="panel" role="dialog" aria-modal="true"></section></div>
+<input type="file" id="files" hidden accept="image/png,image/jpeg,image/webp,image/gif" multiple>
+<input type="file" id="restore" hidden accept=".json,application/json">
+<script src="icons.js"></script>
+<script src="draw.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
